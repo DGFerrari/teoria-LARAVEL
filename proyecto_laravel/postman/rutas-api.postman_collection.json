@@ -1,0 +1,590 @@
+{
+  "info": {
+    "name": "Laravel - Rutas API (clase)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Ruta básica",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/saludo",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "saludo"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Parámetro",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/saludo/Ana",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "saludo",
+            "Ana"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Parámetro opcional (con)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/despedida/Ana",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "despedida",
+            "Ana"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Parámetro opcional (sin)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/despedida",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "despedida"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Método GET",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/metodo",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "metodo"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Método POST",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/metodo",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "metodo"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Middleware throttle (repetir 6 veces)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/limitada",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "limitada"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6.1 where: año válido",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/libros/anio/1982",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "libros",
+            "anio",
+            "1982"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6.1 where: año inválido (404)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/libros/anio/abc",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "libros",
+            "anio",
+            "abc"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6.2 Libros recientes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/libros/recientes",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "libros",
+            "recientes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6.3 Libros de un autor (anidada)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/autores/2/libros",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "autores",
+            "2",
+            "libros"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6.4 Autores - index",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/autores",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "autores"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6.4 Autores - show",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/autores/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "autores",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6.4 Autores - store",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/autores",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "autores"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Julio Cortázar\",\n  \"nacionalidad\": \"Argentina\"\n}"
+        }
+      }
+    },
+    {
+      "name": "6.4 Autores - update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/autores/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "autores",
+            "1"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nacionalidad\": \"Colombiana (Nobel)\"\n}"
+        }
+      }
+    },
+    {
+      "name": "6.4 Autores - destroy",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/autores/3",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "autores",
+            "3"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6.4 Libros - index",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/libros",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "libros"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6.4 Libros - show",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/libros/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "libros",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6.4 Libros - store",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/libros",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "libros"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Rayuela\",\n  \"anio\": 1963,\n  \"autor_id\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "6.4 Libros - store inválido (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/libros",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "libros"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"\",\n  \"anio\": \"x\",\n  \"autor_id\": 99\n}"
+        }
+      }
+    },
+    {
+      "name": "6.4 Libros - update",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/libros/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "libros",
+            "1"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"anio\": 1968\n}"
+        }
+      }
+    },
+    {
+      "name": "6.4 Libros - destroy",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/libros/2",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "libros",
+            "2"
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Fallback (404 JSON)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/no-existe",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "no-existe"
+          ]
+        }
+      }
+    }
+  ]
+}

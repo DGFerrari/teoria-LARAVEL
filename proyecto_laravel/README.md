@@ -1,58 +1,66 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Proyecto demo: rutas API en Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Biblioteca mínima con **2 tablas** (`autores` 1 — N `libros`) para explicar rutas y probarlas con Postman.
 
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## 1. Crear el proyecto
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer create-project laravel/laravel rutas-api
+cd rutas-api
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Copia encima del proyecto las carpetas de este paquete (`bootstrap/`, `routes/`, `app/`, `database/`), aceptando sobrescribir `bootstrap/app.php` y `DatabaseSeeder.php`.
 
-## Contributing
+## 2. Dejar solo dos tablas
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Borra las migraciones que trae Laravel por defecto (`users`, `cache`, `jobs`):
 
-## Code of Conduct
+```bash
+rm database/migrations/0001_01_01_*
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+En `.env` pon (para que no se necesiten tablas de sesión/caché/colas):
 
-## Security Vulnerabilities
+```
+DB_CONNECTION=sqlite
+SESSION_DRIVER=file
+CACHE_STORE=file
+QUEUE_CONNECTION=sync
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+> Si `database/database.sqlite` no existe: `touch database/database.sqlite`
 
-## License
+## 3. Arrancar
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan migrate --seed
+php artisan route:list      # <- ¡ideal para proyectarlo en clase!
+php artisan serve           # http://127.0.0.1:8000
+```
+
+## 4. Postman
+
+Importa `postman/rutas-api.postman_collection.json`. Todas las peticiones llevan `Accept: application/json`
+(imprescindible para que los errores 404/422 se devuelvan en JSON y no en HTML).
+
+## 5. Qué conceptos cubre (orden sugerido para la clase)
+
+| # | Concepto | Ruta de ejemplo |
+|---|----------|-----------------|
+| 1 | Ruta básica con closure | `GET /api/saludo` |
+| 2 | Parámetro obligatorio | `GET /api/saludo/{nombre}` |
+| 3 | Parámetro opcional | `GET /api/despedida/{nombre?}` |
+| 4 | Verbos HTTP sobre la misma URL | `GET/POST /api/metodo` |
+| 5 | Middleware (`throttle`) | `GET /api/limitada` |
+| 6 | Grupos: `prefix` y `name` | `/api/v1/...` |
+| 6.1 | Restricciones `where` | `GET /api/v1/libros/anio/{anio}` |
+| 6.2 | Orden de definición de rutas | `GET /api/v1/libros/recientes` |
+| 6.3 | Rutas anidadas + route model binding | `GET /api/v1/autores/{autor}/libros` |
+| 6.4 | `apiResource` (CRUD en 1 línea) | `/api/v1/autores`, `/api/v1/libros` |
+| 7 | `fallback` | cualquier URL inexistente |
+
+### Ejercicios sugeridos para los alumnos
+- Mover `libros/recientes` debajo del `apiResource` y ver qué ocurre (¡lo interpreta como `{libro}`!).
+- Añadir una ruta `GET /api/v1/autores/nacionalidad/{pais}`.
+- Proteger el grupo `v1` con otro middleware.
+- Cambiar `throttle:5,1` y comprobar el error 429.
