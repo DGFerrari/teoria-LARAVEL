@@ -16,7 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // registre del nou middleware creat
         $middleware->redirectGuestsTo('/login');
-    })
+        $middleware->alias(['verificar.sesion' => \App\Http\Middleware\VerificarSesion::class, 'log.visita' => \App\Http\Middleware\RegistrarVisita::class, 'rol' => \App\Http\Middleware\VerificarRol::class,]);
+        })
 
     ->withExceptions(function (Exceptions $exceptions): void {
         //
